@@ -382,7 +382,7 @@ impl Handler {
     /// ```no_run
     /// use tauri::async_runtime;
     /// use tokio::sync::mpsc;
-    /// use tauri_plugin_blec::models::ScanFilter;
+    /// use btleplug::models::ScanFilter;
     ///
     /// async_runtime::block_on(async {
     ///     let handler = tauri_plugin_blec::get_handler().unwrap();
@@ -557,13 +557,13 @@ impl Handler {
     /// ```no_run
     /// use tauri::async_runtime;
     /// use uuid::{Uuid,uuid};
-    /// use tauri_plugin_blec::models::WriteType;
+    /// use btleplug::models::WriteType;
     ///
     /// const CHARACTERISTIC_UUID: Uuid = uuid!("51FF12BB-3ED8-46E5-B4F9-D64E2FEC021B");
     /// async_runtime::block_on(async {
     ///     let handler = tauri_plugin_blec::get_handler().unwrap();
     ///     let data = [1,2,3,4,5];
-    ///     let response = handler.send_data(CHARACTERISTIC_UUID,&data, WriteType::WithResponse).await.unwrap();
+    ///     let response = handler.send_data(CHARACTERISTIC_UUID, None, &data, WriteType::WithResponse).await.unwrap();
     /// });
     /// ```
     pub async fn send_data(
@@ -595,7 +595,7 @@ impl Handler {
     /// const CHARACTERISTIC_UUID: Uuid = uuid!("51FF12BB-3ED8-46E5-B4F9-D64E2FEC021B");
     /// async_runtime::block_on(async {
     ///     let handler = tauri_plugin_blec::get_handler().unwrap();
-    ///     let response = handler.recv_data(CHARACTERISTIC_UUID).await.unwrap();
+    ///     let response = handler.recv_data(CHARACTERISTIC_UUID, None).await.unwrap();
     /// });
     /// ```
     pub async fn recv_data(
@@ -625,7 +625,7 @@ impl Handler {
     /// const CHARACTERISTIC_UUID: Uuid = uuid!("51FF12BB-3ED8-46E5-B4F9-D64E2FEC021B");
     /// async_runtime::block_on(async {
     ///     let handler = tauri_plugin_blec::get_handler().unwrap();
-    ///     let response = handler.subscribe(CHARACTERISTIC_UUID,|data| println!("received {data:?}")).await.unwrap();
+    ///     let response = handler.subscribe(CHARACTERISTIC_UUID, None, |data| println!("received {data:?}")).await.unwrap();
     /// });
     /// ```
     pub async fn subscribe(
